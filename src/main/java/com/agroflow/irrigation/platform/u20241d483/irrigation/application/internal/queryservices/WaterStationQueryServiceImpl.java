@@ -5,7 +5,7 @@ import com.agroflow.irrigation.platform.u20241d483.irrigation.application.querie
 import com.agroflow.irrigation.platform.u20241d483.irrigation.application.queryservices.WaterStationQueryService;
 import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.model.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.repositories.WaterStationRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

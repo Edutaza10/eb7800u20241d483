@@ -6,9 +6,9 @@ import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.model.aggre
 import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.model.events.SupplyOrderCreatedEvent;
 import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.repositories.WaterStationRepository;
 import com.agroflow.irrigation.platform.u20241d483.shared.application.result.ApplicationError;
-import jakarta.transaction.Transactional;
-import org.springframework.context.event.EventListener;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.annotation.Propagation;
+import org.springframework.context.event.EventListener;
 
 public class SupplyOrderCreatedEventHandler {
   private final WaterStationRepository stationRepository;

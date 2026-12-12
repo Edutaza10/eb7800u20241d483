@@ -4,13 +4,14 @@ package com.agroflow.irrigation.platform.u20241d483.irrigation.domain.model.aggr
 import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.model.events.SupplyOrderCreatedEvent;
 import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.model.valueobjects.OrderStatus;
 import com.agroflow.irrigation.platform.u20241d483.irrigation.domain.model.valueobjects.WaterVolume;
+import com.agroflow.irrigation.platform.u20241d483.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 @Getter
-public class SupplyOrder {
+public class SupplyOrder extends AbstractDomainAggregateRoot<SupplyOrder> {
   private final Long id;
   private final Long stationId;
   private final String farmCode;
@@ -41,8 +42,8 @@ public class SupplyOrder {
     this.requestedAt = requestedAt;
   }
 
-  public SupplyOrder(Long stationId, String farmCode, WaterVolume requestedVolume) {
-    this(null, stationId, farmCode, requestedVolume, OrderStatus.PENDING, LocalDateTime.now(ZoneId.of("America/Lima")));
+  public SupplyOrder(Long stationId, String farmCode, WaterVolume requestedVolume,LocalDateTime requestedAt) {
+    this(null, stationId, farmCode, requestedVolume, OrderStatus.PENDING, requestedAt);
   }
 
   public static SupplyOrder create(Long id, Long stationId, String farmCode, WaterVolume requestedVolume, OrderStatus orderStatus, LocalDateTime requestedAt) {
