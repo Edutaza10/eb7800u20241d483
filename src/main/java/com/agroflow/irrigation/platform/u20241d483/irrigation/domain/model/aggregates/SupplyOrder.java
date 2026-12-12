@@ -53,7 +53,6 @@ public class SupplyOrder {
     if(id == null){
       throw new IllegalStateException("Order must be persisted first");
     }
-    registerDomainEvent(new SupplyOrderCreatedEvent(New SupplyOrderCreatedEventPayload(id, stationId, farmCode, requestedVolume, requestedAt)));
+    registerDomainEvent(new SupplyOrderCreatedEvent(new SupplyOrderCreatedEventPayload(id, stationId, farmCode, requestedVolume, requestedAt)));
   }
-
 }
