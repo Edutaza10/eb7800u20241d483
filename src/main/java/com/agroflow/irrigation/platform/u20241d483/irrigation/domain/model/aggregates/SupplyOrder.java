@@ -54,6 +54,6 @@ public class SupplyOrder extends AbstractDomainAggregateRoot<SupplyOrder> {
     if(id == null){
       throw new IllegalStateException("Order must be persisted first");
     }
-    registerDomainEvent(new SupplyOrderCreatedEvent(new SupplyOrderCreatedEventPayload(id, stationId, farmCode, requestedVolume, requestedAt)));
+    registerDomainEvent(new SupplyOrderCreatedEvent(id, stationId, requestedVolume, requestedAt));
   }
 }
